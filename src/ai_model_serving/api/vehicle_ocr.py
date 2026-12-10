@@ -33,16 +33,17 @@ def recognize_vin(request: VehicleOcrRequest) -> VehicleOcrResponse:
 
 
 def _predict(scene: str, request: VehicleOcrRequest) -> VehicleOcrResponse:
-    pipeline = vehicle_ocr_registry.get(scene)
-    if pipeline is None:
+    try:
+        pipeline = vehicle_ocr_registry.get(scene)
+        if pipeline is None:
+            raise HTTPException(status_code=404, detail="Unknown OCR scene")
+        return pipeline.predict(scene, _decode_image(request.image_base64), request.request_id)
+    except HTTPException:
+        raise
+    except RuntimeError as exc:
         raise HTTPException(
             status_code=503,
-            detail={
-                "code": "MODEL_NOT_READY",
-                "message": f"No active pipeline is registered for {scene}",
-                "scene": scene,
-            },
-        )
-    image_bytes = _decode_image(request.image_base64)
-    # Image decoding and scene preprocessing belong to the configured adapter.
-    return pipeline.predict(image_bytes, request.request_id)
+            detail={"code": "OCR_RUNTIME_UNAVAILABLE", "message": str(exc), "scene": scene},
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
