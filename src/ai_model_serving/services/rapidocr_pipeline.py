@@ -5,7 +5,11 @@ from dataclasses import dataclass
 from typing import Any
 
 from ai_model_serving.domain.vehicle_ocr import (
-    OcrCandidate, VehicleOcrResponse, normalize_plate, normalize_vin, vin_check_digit_valid
+    OcrCandidate,
+    VehicleOcrResponse,
+    normalize_plate,
+    normalize_vin,
+    vin_check_digit_valid,
 )
 
 
