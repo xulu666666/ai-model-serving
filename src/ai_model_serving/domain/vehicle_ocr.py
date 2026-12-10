@@ -37,8 +37,7 @@ class Recognizer(Protocol):
 
 def normalize_plate(value: str) -> str:
     """Normalize common OCR noise without guessing missing characters."""
-    value = re.sub(r"[^0-9A-Z\u4e00-\u9fff]", "", value.upper())
-    return value
+    return re.sub(r"[^0-9A-Z\u4e00-\u9fff]", "", value.upper())
 
 
 def normalize_vin(value: str) -> str:
@@ -55,7 +54,7 @@ def vin_check_digit_valid(vin: str) -> bool | None:
         **{str(i): i for i in range(10)},
         **dict(zip("ABCDEFGH", range(1, 9))),
         **dict(zip("JKLMN", range(1, 6))),
-        **dict(zip("PR", range(7, 9))),
+        "P": 7, "R": 9,
         "S": 2, "T": 3, "U": 4, "V": 5, "W": 6, "X": 7, "Y": 8, "Z": 9,
     }
     weights = (8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2)
@@ -95,7 +94,6 @@ class VehicleOcrPipeline:
                 validation={"status": "no_region_detected"}, request_id=request_id,
                 model_versions=self.model_versions,
             )
-        # The detector adapter returns rectified crops in each region's "crop" field.
         candidates: list[OcrCandidate] = []
         for region in regions:
             crop = region.get("crop")
