@@ -1,0 +1,25 @@
+scene: vehicle_vin
+display_name: Vehicle VIN recognition
+task: vehicle_vin_ocr
+pipeline:
+  - detect_vin_region
+  - perspective_correct
+  - enhance_low_light_and_glare
+  - recognize_vin_characters
+  - normalize_vin_text
+  - validate_vin_length_and_check_digit
+models:
+  detector: vehicle-vin-detector
+  recognizer: vehicle-vin-recognizer
+input:
+  accepted_media_types: [image/jpeg, image/png, image/webp]
+  max_bytes: 10485760
+output:
+  candidates: 5
+  expected_length: 17
+validation:
+  excluded_characters: [I, O, Q]
+  check_digit: configurable_by_market
+review:
+  require_human_review_when_check_digit_fails: true
+  require_human_review_for_low_confidence: true
