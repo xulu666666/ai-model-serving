@@ -1,0 +1,33 @@
+# yqtx-text reread config: use_det=False, PP-OCRv4 mobile rec.
+# Set RAPIDOCR_REC_CONFIG to your previously validated config-plate.yaml to
+# preserve its exact model_path, rec_keys_path, rec_img_shape and dictionary.
+Global:
+  use_det: false
+  use_cls: true
+  use_rec: true
+  text_score: 0.20
+  model_root_dir: null
+Det:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: small
+  ocr_version: PP-OCRv6
+  task_type: det
+Cls:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: mobile
+  ocr_version: PP-OCRv4
+  task_type: cls
+Rec:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: mobile
+  ocr_version: PP-OCRv4
+  task_type: rec
+  rec_img_shape: [3, 48, 320]
+EngineConfig:
+  onnxruntime:
+    intra_op_num_threads: 4
+    inter_op_num_threads: 1
+    enable_cpu_mem_arena: false
