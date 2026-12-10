@@ -1,0 +1,30 @@
+# yqtx-text first pass: PP-OCRv6 small det+rec and PP-OCRv4 mobile cls.
+Global:
+  use_det: true
+  use_cls: true
+  use_rec: true
+  text_score: 0.30
+  model_root_dir: null
+Det:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: small
+  ocr_version: PP-OCRv6
+  task_type: det
+Cls:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: mobile
+  ocr_version: PP-OCRv4
+  task_type: cls
+Rec:
+  engine_type: onnxruntime
+  lang_type: ch
+  model_type: small
+  ocr_version: PP-OCRv6
+  task_type: rec
+EngineConfig:
+  onnxruntime:
+    intra_op_num_threads: 4
+    inter_op_num_threads: 1
+    enable_cpu_mem_arena: false
