@@ -1,0 +1,21 @@
+scene: vehicle_plate
+display_name: Vehicle license plate recognition
+task: vehicle_plate_ocr
+pipeline:
+  - detect_plate_region
+  - rectify_plate
+  - recognize_plate_text
+  - normalize_plate_text
+  - validate_plate_format
+models:
+  detector: vehicle-plate-detector
+  recognizer: vehicle-plate-recognizer
+input:
+  accepted_media_types: [image/jpeg, image/png, image/webp]
+  max_bytes: 10485760
+output:
+  candidates: 5
+  confidence_threshold: 0.90
+review:
+  low_confidence_threshold: 0.90
+  require_human_review_for_ambiguous_plate: true
