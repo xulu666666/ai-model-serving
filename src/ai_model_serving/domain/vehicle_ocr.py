@@ -42,7 +42,7 @@ def normalize_plate(value: str) -> str:
 
 def normalize_vin(value: str) -> str:
     """VINs use 17 characters and exclude I, O and Q."""
-    return re.sub(r"[^0-9A-HJ-NPR-Z]", "", value.upper())
+    return re.sub(r"[^0-9A-Z]", "", value.upper())
 
 
 def vin_check_digit_valid(vin: str) -> bool | None:
